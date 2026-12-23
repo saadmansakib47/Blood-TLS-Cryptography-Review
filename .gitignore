@@ -1,0 +1,10 @@
+# prompts
+prompt.md
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+.env
+.conda/

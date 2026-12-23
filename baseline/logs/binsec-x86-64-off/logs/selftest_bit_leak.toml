@@ -4,14 +4,14 @@ rcx = ["0x000000003d6e8b0c"]
 ["CT report"."Insecurity models".0x08d97e.secret1]
 sec_bit = ["0xde"]
 ["CT report"."Insecurity models".0x08d97e.secret2]
-sec_bit = ["0x47"]
+sec_bit = ["0xff"]
 ["CT report"."Instructions status"]
 insecure = ["0x08d97e"]
 unknown = []
 [Exploration]
 instructions = 28
 max_depth = 23
-time = 0.0438108444214
+time = 0.0347599983215
 unique_insts = 33
 [Exploration.paths]
 pending = 0

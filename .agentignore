@@ -1,0 +1,24 @@
+# Keep agent context focused on reports, scripts, harnesses, and source under review.
+.git/
+upstream/.git/
+
+# Verbose per-target BINSEC solver outputs (read summary.md / summary.json instead)
+baseline/logs/binsec-x86-64-off/logs/
+
+# Large raw tool logs (read summarized reports unless investigating a specific failure)
+baseline/logs/01-unit-tests.log
+baseline/logs/02-wycheproof.log
+baseline/logs/03-tls-limbo.log
+baseline/logs/04-tls-bogo.log
+baseline/logs/05-ctgrind.log
+baseline/logs/ctgrind-x86-64-v3-off/valgrind-*.log
+
+# Local virtual environments and temp artifacts
+.venv/
+venv/
+ENV/
+env/
+.env
+.conda/
+tmp/
+audit-dump/

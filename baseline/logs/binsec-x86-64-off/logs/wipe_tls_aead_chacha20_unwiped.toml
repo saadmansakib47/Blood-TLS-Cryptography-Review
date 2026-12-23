@@ -4,7 +4,7 @@ unknown = []
 [Exploration]
 instructions = 261
 max_depth = 261
-time = 0.302109956741
+time = 0.284342050552
 unique_insts = 422
 [Exploration.paths]
 pending = 0

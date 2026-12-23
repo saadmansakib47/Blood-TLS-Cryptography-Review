@@ -1,6 +1,6 @@
 [sse:info] Load section .tdata (0x00000000001ce600, 544)
 [sse:info] Load section .rodata (0x00000000000088a0, 118884)
-[checkct:result] Secret-erasure check failure @ 0x092d94 (0.378s)
+[checkct:result] Secret-erasure check failure @ 0x092d94 (0.375s)
                  @ :
                     0x7ffeffffffffff30 : 0x00
                   
@@ -33,8 +33,8 @@
                sat            1
                unsat          0
                unknown        0
-               time           0.18
-               average        0.18
+               time           0.17
+               average        0.17
              
            Exploration
              total paths                      1
@@ -48,7 +48,7 @@
              visited instructions (static)    1310
              
            
-[checkct:result] Program status is : insecure (0.378)
+[checkct:result] Program status is : insecure (0.375)
 [checkct:info] 1 visited path covering 1310 instructions
 [checkct:info] 26 / 26 control flow checks pass
 [checkct:info] 170 / 170 memory access checks pass

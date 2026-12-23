@@ -1,6 +1,6 @@
 [sse:info] Load section .tdata (0x00000000001ce600, 544)
 [sse:info] Load section .rodata (0x00000000000088a0, 118884)
-[checkct:result] Instruction 0x0afc8b has memory access leak (0.046s)
+[checkct:result] Instruction 0x0afc8b has memory access leak (0.043s)
 [sse:info] Empty path worklist: halting ...
 [sse:info] SMT queries
              Preprocessing simplifications
@@ -29,7 +29,7 @@
              visited instructions (static)    140
              
            
-[checkct:result] Program status is : insecure (0.049)
+[checkct:result] Program status is : insecure (0.045)
 [checkct:info] 1 visited path covering 140 instructions
 [checkct:info] 11 / 11 control flow checks pass
 [checkct:info] 68 / 69 memory access checks pass

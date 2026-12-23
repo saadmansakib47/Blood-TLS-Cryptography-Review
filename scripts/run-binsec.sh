@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -eu
 
-TARGET="${1:-selftest}"
+if [ "$#" -eq 0 ]; then
+  TARGETS=("selftest")
+else
+  TARGETS=("$@")
+fi
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 UPSTREAM="$REPO_ROOT/upstream"
 SRC="/tmp/blood-upstream-copy"
@@ -47,7 +51,7 @@ echo "=== Building BINSEC harness ELF (x86-64, lto=off) ==="
     --blood "$(command -v blood)" --bin "$tmp/bin/harness"
 )
 
-echo "=== Running BINSEC/Rel target=$TARGET (--network none) ==="
+echo "=== Running BINSEC/Rel targets=${TARGETS[*]} (--network none) ==="
 mkdir -p "$tmp/out"
 chmod -R a+rX "$tmp/bin"
 chmod -R a+rwX "$tmp/out"
@@ -56,7 +60,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" --group-add 1001 \
   -v "$SRC:/src:ro" -v "$tmp/bin:/bin-in:ro" -v "$tmp/out:/out:rw" \
   -w /src --entrypoint /bin-in/blood-binsec \
   "$IMAGE" \
-  run --bin /bin-in/harness --out /out --summary-md /out/summary.md "$TARGET"
+  run --bin /bin-in/harness --out /out --summary-md /out/summary.md "${TARGETS[@]}"
 
 rm -rf "$OUT"
 mkdir -p "$OUT"

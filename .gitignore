@@ -8,3 +8,6 @@ ENV/
 env/
 .env
 .conda/
+
+# Verbose per-target BINSEC solver outputs (keep summary.md and summary.json)
+baseline/logs/binsec-x86-64-off/logs/

@@ -1,6 +1,6 @@
 [sse:info] Load section .tdata (0x00000000001ce600, 544)
 [sse:info] Load section .rodata (0x00000000000088a0, 118884)
-[checkct:result] Instruction 0x08d97e has control flow leak (0.043s)
+[checkct:result] Instruction 0x08d97e has control flow leak (0.034s)
 [sse:info] Empty path worklist: halting ...
 [sse:info] SMT queries
              Preprocessing simplifications
@@ -29,7 +29,7 @@
              visited instructions (static)    33
              
            
-[checkct:result] Program status is : insecure (0.044)
+[checkct:result] Program status is : insecure (0.035)
 [checkct:info] 2 visited paths covering 33 instructions
 [checkct:info] 4 / 5 control flow checks pass
 [checkct:info] 5 / 5 memory access checks pass

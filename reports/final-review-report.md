@@ -50,7 +50,7 @@ Reproducible scripts:
 ## 4. Limitations & Untested Areas (Must Disclose Publicly)
 - **Out of scope by design:** TLS 1.2 and earlier, session resumption, 0-RTT, mTLS, OCSP/CRL revocation, encrypted private keys, `rsa_pss_pss_*` server signing, CN host matching, `--dev` / `--opt 0` / BIR VM builds, kTLS, and P2 modules (`pkg/jwt`, `bls`, `secp256k1`, `kzg`, `merkle`, `pbkdf2`, `scrypt`, `argon2`, `blake3`).
 - **Not executed in this review:**
-  - Full 491-target `BINSEC/Rel` `all` sweep (Docker `29.1.3` + pinned `binsec/binsec:0.11.2` installed, `check-spec` `491/491` and `selftest` `29/29` verified).
+  - Remaining non-TLS `BINSEC/Rel` targets in `targets.tsv` (targeted 20 P0 TLS targets + 29 negative controls passed `49/49` locally under Docker `29.1.3` + pinned `binsec/binsec:0.11.2`).
   - Coverage-guided fuzzing (`libFuzzer` + ASan/UBSan) — `libclang-rt` fuzzer/ASan runtimes not installed; upstream's 5 harnesses are not public.
   - `TLS-Anvil`, `tlsfuzzer`, and a custom hostile-server harness against `pkg/tls` client.
   - `rustls/webpki` differential suite (OpenSSL `3.5.5` and Go `1.26.8` executed).

@@ -36,13 +36,18 @@ Inspected directly from `baseline/logs/ctgrind-x86-64-v3-off/valgrind-known-*.lo
 - **Image:** `binsec/binsec@sha256:09b9e4387d108777ded752dbb6ba3887dff2126656563c03db8c464e55bcd819` (`dfe4739`, `bitwuzla:native`)
 - **Build:** `BLOOD_CPU=x86-64`, `BLOOD_LTO=off` (software path, CPUID latches pinned to `1`)
 - **`check-spec`:** **`491` targets (`4` required negative controls verified)**
-- **`selftest`:** **`29` passed, `0` failed** (4 core leak negative controls + 25 unwiped secret-erasure negative controls; summary saved to [baseline/logs/binsec-x86-64-off/summary.md](../baseline/logs/binsec-x86-64-off/summary.md))
-- **Full `all` sweep (491 targets):** Ready to run via `scripts/run-binsec.sh all` (not yet executed end-to-end).
+- **`selftest`:** **`29` passed, `0` failed** (4 core leak negative controls + 25 unwiped secret-erasure negative controls)
+- **Targeted P0 TLS run (20 P0 targets + 29 negative controls = 49 total):** **`49` passed, `0` failed** in `2m53s` — summary saved to [baseline/logs/binsec-x86-64-off/summary.md](../baseline/logs/binsec-x86-64-off/summary.md)
+  - **AEAD seals:** `aes128_gcm_seal`, `aes256_gcm_seal`, `chacha20_poly1305_seal` → `secure`
+  - **Key exchange:** `x25519`, `x25519_public`, `p256_public`, `p256_shared` → `secure`
+  - **Record layer & rekey:** `tls_halfconn_{aes128,aes256,chacha20}`, `tls_halfconn_rekey_{aes128,aes256,chacha20}` → `secure`
+  - **Key schedule:** `tls_key_schedule_sha{256,384}` → `secure`
+  - **Secret erasure:** `wipe_tls_{aead_chacha20,sha256,sha384,hmac_sha256,hmac_sha384}` → `secure` (`1/1` SE checked; matching `_unwiped` controls caught `0/1`)
 
 ---
 
 ## 4. Explicitly Not Tested / Out of Coverage
-- **Full 491-target `BINSEC/Rel` sweep (`all`):** Environment verified via `check-spec` + `selftest` (`29/29`); full `all` sweep not yet executed.
+- **Remaining `BINSEC/Rel` targets** (non-TLS / secondary targets out of 491 in `targets.tsv`): not re-run locally.
 - **`ctgrind` matrix beyond `x86-64-v3` / `lto=off`:** `generic` and `lto=thin`/`full` dynamic Valgrind runs not executed locally.
 - **`dudect` empirical timing tests:** Not executed.
 - **Dynamic `arm64` side-channel testing:** Untested (no real `arm64` hardware; static `udiv`/`sdiv` gate only).

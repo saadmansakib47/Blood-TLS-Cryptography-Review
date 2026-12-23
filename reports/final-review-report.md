@@ -23,7 +23,7 @@
 | **Phase 0 — Baseline** | [baseline/phase0-report.md](../baseline/phase0-report.md) | Unit `764/764` PASS; Wycheproof `15,068/15,068` PASS; `x509-limbo` `9,740/9,762` PASS (`22` `xfail`, `48` skipped); BoGo (not in CI) `236` PASS, `20` `xfail`, `0` failed, `1,037` unimplemented, `6,826` disabled; `ctgrind` 33/33 fail-closed PASS (1 baseline frame-matcher fail on `known-tls-ec-mul`, `3/3` known site). Caught `std/crypto` `20 → 22` doc drift (`pbkdf2.blood`, `scrypt.blood`). |
 | **Phase 1 — Threat Model & Coverage** | [phase1-threat-model.md](phase1-threat-model.md), [phase1-coverage-matrix.md](phase1-coverage-matrix.md) | Traced secrets creation → wipe; mapped all 26 `pkg/tls`, 2 `pkg/tls/io`, 12 TLS-used `std/crypto`, `std/rand`, 3 root loaders, and P1 files. |
 | **Phase 2 — Manual Review** | [phase2-manual-review.md](phase2-manual-review.md) | Reviewed handshake/HRR/seed lifecycle, `record.blood`, `chacha20_poly1305_open`, `sign.blood`, `rsa_sign.blood`, `der.blood`, `x509.blood`, `verify.blood`, `name.blood`, `std/rand.blood`, and all 4 in-repo TLS seed callers. Resolved 6 Phase 0 known-issue challenges (`REJECTED` as bypasses). |
-| **Phase 3 — Dynamic Testing** | [phase3-dynamic-testing.md](phase3-dynamic-testing.md) | Live OpenSSL `3.5.5` loopback differential & HRR matrix: **`PASS=15 FAIL=0`** (3 cipher suites × `{X25519, P-256, P-384:P-256, P-384:X25519}` + wrong hostname, TLS 1.2 downgrade, `P-384`-only rejections). |
+| **Phase 3 — Dynamic Testing** | [phase3-dynamic-testing.md](phase3-dynamic-testing.md) | Live OpenSSL `3.5.5` (`PASS=15 FAIL=0`) and Go `1.26.8` `crypto/tls` (`PASS=9 FAIL=0`) loopback differential & HRR matrices (direct + `P-384 → {P-256, X25519}` HRR + hostname/CA/downgrade/group rejections). |
 | **Phase 4 — Side Channels** | [phase4-side-channels.md](phase4-side-channels.md) | Line-by-line inspection of raw logs for all 4 capped `ctgrind` suites — 100% of contexts accounted for (incl. `gcm_open_hw` executing on Ryzen 5 5600). `tools/tls-audit-dump.sh --cpu x86-64-v3 --lto full`: `183` `asm sideeffect` barriers, `552` volatile `llvm.memset` wipes, `441` exported `ct_*` symbols, `SHA256SUMS.txt` OK, x86-64 `div`/`idiv=0`, aarch64 `udiv`/`sdiv=0`. |
 
 Reproducible scripts:
@@ -53,7 +53,7 @@ Reproducible scripts:
   - `BINSEC/Rel` (`tools/binsec`) — Docker / native `binsec` not installed in WSL2.
   - Coverage-guided fuzzing (`libFuzzer` + ASan/UBSan) — `libclang-rt` fuzzer/ASan runtimes not installed; upstream's 5 harnesses are not public.
   - `TLS-Anvil`, `tlsfuzzer`, and a custom hostile-server harness against `pkg/tls` client.
-  - Go `crypto/tls` and `rustls/webpki` differential suites (OpenSSL `3.5.5` only).
+  - `rustls/webpki` differential suite (OpenSSL `3.5.5` and Go `1.26.8` executed).
   - Big-integer arithmetic property tests (beyond Wycheproof/unit KATs).
   - `ctgrind` matrix beyond `x86-64-v3` / `lto=off` (`generic`, `thin`, `full`).
   - `dudect` empirical timing tests.

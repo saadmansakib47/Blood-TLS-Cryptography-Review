@@ -29,7 +29,25 @@ Directly addresses the **M-05 (HRR)** gap identified in Phase 1 (13 BoGo HRR tes
 
 ---
 
-## 2. Dynamic Suites Already Reproduced in Phase 0
+## 2. Go `crypto/tls` (`go1.26.8`) Differential Interop Matrix (`127.0.0.1`)
+
+- **Harness:** [harnesses/go_interop/main.go](file:///e:/Projects/Blood_TLS_Cryptography_Audit/harnesses/go_interop/main.go)
+- **Runner:** [scripts/run-phase3-go-interop.sh](file:///e:/Projects/Blood_TLS_Cryptography_Audit/scripts/run-phase3-go-interop.sh)
+- **Raw log:** [baseline/logs/phase3-go-interop.log](file:///e:/Projects/Blood_TLS_Cryptography_Audit/baseline/logs/phase3-go-interop.log)
+- **Result:** **`PASS=9 FAIL=0`** (exit code `0`)
+
+| Case | Result | Detail |
+|---|---|---|
+| Default (`X25519`/`P-256`), `X25519` only, `P-256` only | **3/3 PASS** | `TLS_AES_128_GCM_SHA256`, TLS 1.3, ALPN `http/1.1`, `blood-tls-ok` |
+| HRR `P-384 → P-256`, HRR `P-384 → X25519` | **2/2 PASS** | `TLS_AES_128_GCM_SHA256`, TLS 1.3, ALPN `http/1.1`, `blood-tls-ok` |
+| Wrong hostname (`wrong.test`) | **PASS (rejected)** | `x509: certificate is valid for example.test, not wrong.test` |
+| Untrusted CA (empty `RootCAs`) | **PASS (rejected)** | `x509: certificate signed by unknown authority` |
+| TLS 1.2 downgrade | **PASS (rejected)** | `remote error: tls: protocol version not supported` |
+| Unsupported group (`P-384` only) | **PASS (rejected)** | `remote error: tls: handshake failure` |
+
+---
+
+## 3. Dynamic Suites Already Reproduced in Phase 0
 - **Unit tests (`BLOOD_RT_SCRUB=1 BLOOD_RT_NOCACHE=1`):** `764/764` passed
 - **C2SP Wycheproof:** `53` suites, `15,068` passed, `506` skipped, `0` failed
 - **C2SP `x509-limbo`:** `9,762` run, `9,740` passed, `21` `xfail_false_accept`, `1` `xfail_false_reject`, `0` unexpected
@@ -37,9 +55,9 @@ Directly addresses the **M-05 (HRR)** gap identified in Phase 1 (13 BoGo HRR tes
 
 ---
 
-## 3. Not Tested in Phase 3 (Explicit Limitations)
+## 4. Not Tested in Phase 3 (Explicit Limitations)
 - **Coverage-guided fuzzing (libFuzzer + ASan/UBSan):** Not run (`libclang-rt` fuzzer and ASan runtimes are not installed in WSL2; upstream's 5 harnesses are not public).
 - **TLS-Anvil / tlsfuzzer:** Not installed or run.
-- **Go `crypto/tls` / rustls differential suites:** Not run (OpenSSL 3.5.5 only).
+- **`rustls/webpki` differential suite:** Not run (OpenSSL `3.5.5` and Go `1.26.8` executed).
 - **Arithmetic big-integer property tests:** Not run (beyond Wycheproof/unit KATs).
 - **Hostile-server harness against `pkg/tls` client:** Not run in this pass.

@@ -1,0 +1,18 @@
+=== Phase 3 Go crypto/tls Differential Interop (localhost) ===
+go version go1.26.8 linux/amd64
+blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)
+[build] Building interop_server...
+ok: load
+ok: built interop_server.main -> /tmp/tmp.94C1362Gu3/interop_server
+[build] Building Go crypto/tls client...
+[server] Listening on 127.0.0.1:39061 (PID 18450)
+PASS: tls13 default (X25519/P-256) ALPN http/1.1 (cipher=TLS_AES_128_GCM_SHA256)
+PASS: tls13 X25519 only (cipher=TLS_AES_128_GCM_SHA256)
+PASS: tls13 P-256 only (cipher=TLS_AES_128_GCM_SHA256)
+PASS: tls13 HRR P-384 then P-256 (cipher=TLS_AES_128_GCM_SHA256)
+PASS: tls13 HRR P-384 then X25519 (cipher=TLS_AES_128_GCM_SHA256)
+PASS (expected reject): reject wrong hostname (tls: failed to verify certificate: x509: certificate is valid for example.test, not wrong.test)
+PASS (expected reject): reject untrusted CA (tls: failed to verify certificate: x509: certificate signed by unknown authority)
+PASS (expected reject): reject tls1_2 downgrade (remote error: tls: protocol version not supported)
+PASS (expected reject): reject unsupported group P-384 only (remote error: tls: handshake failure)
+=== GO SUMMARY: PASS=9 FAIL=0 ===

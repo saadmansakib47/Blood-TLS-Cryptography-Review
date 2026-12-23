@@ -1,0 +1,11 @@
+Package {
+    name: "interop_server"
+    caps: [.Fs, .Net, .Stdio, .Clock, .Random]
+    deps: [
+        Dep { name: "tls", caps: [.Fs] }
+        Dep { name: "tls.io", caps: [.Fs, .Net] }
+    ]
+    batches: [
+        Batch { name: "interop_server", include: ["harnesses/interop_server/*.blood"] }
+    ]
+}

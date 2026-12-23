@@ -1,0 +1,23 @@
+=== Phase 3 OpenSSL 3.5.5 Differential Interop (localhost) ===
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)
+[build] Building interop_server...
+ok: load
+ok: built interop_server.main -> /tmp/tmp.uY475ZQfDH/interop_server
+[server] Listening on 127.0.0.1:44173 (PID 15755)
+PASS: tls13 TLS_AES_128_GCM_SHA256 X25519
+PASS: tls13 TLS_AES_128_GCM_SHA256 P-256
+PASS: tls13 TLS_AES_128_GCM_SHA256 P-384:P-256
+PASS: tls13 TLS_AES_128_GCM_SHA256 P-384:X25519
+PASS: tls13 TLS_AES_256_GCM_SHA384 X25519
+PASS: tls13 TLS_AES_256_GCM_SHA384 P-256
+PASS: tls13 TLS_AES_256_GCM_SHA384 P-384:P-256
+PASS: tls13 TLS_AES_256_GCM_SHA384 P-384:X25519
+PASS: tls13 TLS_CHACHA20_POLY1305_SHA256 X25519
+PASS: tls13 TLS_CHACHA20_POLY1305_SHA256 P-256
+PASS: tls13 TLS_CHACHA20_POLY1305_SHA256 P-384:P-256
+PASS: tls13 TLS_CHACHA20_POLY1305_SHA256 P-384:X25519
+PASS (expected reject): reject wrong hostname
+PASS (expected reject): reject tls1_2 downgrade
+PASS (expected reject): reject unsupported group P-384 only
+=== SUMMARY: PASS=15 FAIL=0 ===

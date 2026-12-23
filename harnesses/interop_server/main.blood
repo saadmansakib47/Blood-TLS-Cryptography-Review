@@ -1,0 +1,132 @@
+namespace interop_server;
+
+priv fn draw_seed() -> [u8; 32] needs { std.sys.Random } fails { std.os.Errno } {
+    let v: Vec<u8> = std.sys.Random.bytes(32u64)?
+    let out: [u8; 32] = tls.array32(v.view_of())
+    std.crypto.Wipe.wipe_in_place(mut v)
+    out
+}
+
+priv fn drive_to_open(move initial: tls.io.Handshake) -> Option<tls.io.Stream> needs { std.sys.Net, std.sys.Clock } {
+    let now_ms: u64 = std.sys.Clock.now() / 1000000u64
+    loop (cur: tls.io.Handshake = initial, tries: u64 = 0) {
+        if tries >= 2000 {
+            cur.close()
+            return Option.None
+        }
+        let d_res: Option<tls.io.Drive> = try {
+            Option.Some(cur.drive(now_ms + tries * 2)?)
+        } catch {
+            _ => Option.None
+        }
+        match move d_res {
+            Option.None => return Option.None
+            Option.Some(d) => match move d {
+                tls.io.Drive.Open { stream } => return Option.Some(stream)
+                tls.io.Drive.Waiting { hs } => continue(hs, tries + 1)
+            }
+        }
+    }
+}
+
+priv fn handle_conn(server: tls.TlsServer, move fd: std.os.Fd) needs { std.sys.Net, std.sys.Clock, std.sys.Random } {
+    let nb_ok: bool = try {
+        std.sys.Net.set_nonblocking(fd, true)?
+        true
+    } catch { _ => false }
+    if !nb_ok {
+        std.sys.Net.close(move fd) ?? ()
+        return ()
+    }
+    let seed_opt: Option<[u8; 32]> = try {
+        Option.Some(draw_seed()?)
+    } catch { _ => Option.None }
+    let seed: [u8; 32] = match seed_opt {
+        Option.Some(s) => s
+        Option.None => {
+            std.sys.Net.close(move fd) ?? ()
+            return ()
+        }
+    }
+    let now_ms: u64 = std.sys.Clock.now() / 1000000u64
+    let hs: tls.io.Handshake = tls.io.Handshake.server(server, move fd, seed, now_ms, 5000u64)
+    std.mem.volatile_zero(mut seed)
+    match drive_to_open(move hs) {
+        Option.None => ()
+        Option.Some(stream) => {
+            let reply: str = "blood-tls-ok\n"
+            let (s2, _flow) = stream.write(reply)
+            let sh = s2.shutdown_write()
+            match move sh {
+                tls.io.Shutdown.Pending { closing } => {
+                    loop (c: tls.io.Closing = closing, n: u64 = 0) {
+                        if n >= 200 { c.close(); break () }
+                        match c.finish() {
+                            tls.io.Shutdown.Pending { closing: next } => continue(next, n + 1)
+                            other => { let _ = other.close(); break () }
+                        }
+                    }
+                }
+                other => { let _ = other.close() }
+            }
+        }
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Net, std.sys.Stdio, std.sys.Clock, std.sys.Random } {
+    let chain_res: Option<Vec<u8>> = try { Option.Some(std.sys.Fs.read("leaf.pem")?) } catch { _ => Option.None }
+    let key_res: Option<Vec<u8>> = try { Option.Some(std.sys.Fs.read("key.pem")?) } catch { _ => Option.None }
+    let chain: std.bytes.Bytes = match chain_res {
+        Option.Some(b) => std.bytes.Bytes.from_vec(move b)
+        Option.None => { std.sys.Stdio.eprintln("ERR: missing leaf.pem"); return 2 }
+    }
+    let key_bytes: std.bytes.Bytes = match key_res {
+        Option.Some(b) => std.bytes.Bytes.from_vec(move b)
+        Option.None => { std.sys.Stdio.eprintln("ERR: missing key.pem"); return 2 }
+    }
+    let names: Vec<str> = ["example.test"]
+    let id_res: Option<tls.ServerIdentity> = try {
+        Option.Some(tls.ServerIdentity.from_pem(chain.view_of(), key_bytes.view_of(), move names)?)
+    } catch { _ => Option.None }
+    key_bytes.zeroize()
+    let identity: tls.ServerIdentity = match move id_res {
+        Option.Some(id) => id
+        Option.None => { std.sys.Stdio.eprintln("ERR: ServerIdentity.from_pem failed"); return 3 }
+    }
+    let server_res: Option<tls.TlsServer> = try {
+        Option.Some(tls.TlsServer.from_config(tls.ServerConfig {
+            identities: [identity],
+            fallback: Option.Some(0),
+            alpn: ["http/1.1"],
+        })?)
+    } catch { _ => Option.None }
+    let server: tls.TlsServer = match move server_res {
+        Option.Some(s) => s
+        Option.None => { std.sys.Stdio.eprintln("ERR: TlsServer.from_config failed"); return 4 }
+    }
+    defer server.close()
+    let listener_res: Option<std.os.Fd> = try {
+        Option.Some(std.sys.Net.listen(std.sys.SocketAddr.localhost(0), std.sys.ListenOptions { backlog: 16 })?)
+    } catch { _ => Option.None }
+    let listener: std.os.Fd = match move listener_res {
+        Option.Some(fd) => fd
+        Option.None => { std.sys.Stdio.eprintln("ERR: listen failed"); return 5 }
+    }
+    let port_res: Option<u16> = try { Option.Some(std.sys.Net.local_port(listener)?) } catch { _ => Option.None }
+    let port: u16 = match port_res {
+        Option.Some(p) => p
+        Option.None => { std.sys.Net.close(move listener) ?? (); return 6 }
+    }
+    try { let _ = std.sys.Stdio.write_out("PORT=$port\n")? } catch { _ => () }
+    loop (served: u64 = 0) {
+        if served >= 24 { break () }
+        let acc_res: Option<std.os.Fd> = try { Option.Some(std.sys.Net.accept(listener)?) } catch { _ => Option.None }
+        match move acc_res {
+            Option.Some(fd) => handle_conn(server, move fd)
+            Option.None => break ()
+        }
+        continue(served + 1)
+    }
+    std.sys.Net.close(move listener) ?? ()
+    0
+}

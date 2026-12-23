@@ -1,0 +1,119 @@
+=== Phase 4.1: Raw log inspection of 4 capped ctgrind suites ===
+
+--- tls-ec-mul ---
+  ==14863== ERROR SUMMARY: 3 errors from 3 contexts (suppressed: 0 from 0)
+  kinds: {'Conditional jump': 3}
+  [ 3] tls.ec_scalar_accepted (ecdsa.blood:459)
+
+--- tls-ecdsa-sign ---
+  ==14864== ERROR SUMMARY: 16 errors from 16 contexts (suppressed: 0 from 0)
+  kinds: {'Conditional jump': 16}
+  [ 4] tls.ec_scalar_accepted (ecdsa.blood:459)
+  [ 4] blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:104)
+  [ 4] blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:108)
+  [ 1] blood$tls_tls.SignNonce.next_into$2989fd23f406574b8a6ba765b3e80489 (sign.blood:62)
+  [ 1] blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:148)
+  [ 1] blood$tls_tls.SignNonce.next48_into$5a6eca75e435dcbf1dc23ddf58e6d213 (sign.blood:85)
+  [ 1] blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:234)
+
+--- tls-rsa-pss ---
+  ==14865== ERROR SUMMARY: 44 errors from 44 contexts (suppressed: 0 from 0)
+  kinds: {'Conditional jump': 44}
+  [ 6] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:444)
+  [ 2] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:449)
+  [ 2] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:451)
+  [ 2] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:496)
+  [ 2] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:497)
+  [ 2] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:498)
+  [ 2] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:499)
+  [ 2] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:514)
+  [ 2] blood$tls_tls.mont_n0inv$1c532d8d792b69f85181ff713f112cee (mont.blood:57)
+  [ 2] blood$tls_tls.rsa_crt_sign$53e5568b102dab44dffc8d2fe4ed7e9c (rsa_sign.blood:894)
+  [ 2] blood$tls_tls.rsa_below$bf950adef2eb228d522c58b1c03313bb (rsa.blood:332)
+  [ 2] blood$tls_tls.rsa_pss_sign_secret$0dc14f2f1d764e259c6921d4a7c554aa (rsa_sign.blood:1007)
+  [ 2] blood$tls_tls.rsa_pss_sign_secret$0dc14f2f1d764e259c6921d4a7c554aa (rsa_sign.blood:1016)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:504)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:508)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:512)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:513)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:518)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:520)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:524)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:526)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:531)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:535)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:537)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:539)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:546)
+  [ 1] blood$tls_tls.rsa_private_validate$e73a5add152f8202651ce9ef30ea8894 (rsa_sign.blood:547)
+
+--- tls-record-open ---
+  ==14866== ERROR SUMMARY: 1586 errors from 55 contexts (suppressed: 0 from 0)
+  kinds: {'Conditional jump': 47, 'Use of uninitialised': 8}
+  [18] memset (vg_replace_strmem.c:1391)
+  [ 8] blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+  [ 8] blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+  [ 8] tls.RecordKind.from_code (types.blood:533)
+  [ 4] blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:240)
+  [ 4] blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:158)
+  [ 2] blood$std.crypto.chacha20_poly1305_open$c3047e007466eca1292de9b2ab52da7f (chacha20_poly1305.blood:1697)
+  [ 2] blood$std.crypto.chacha20_poly1305_open$c3047e007466eca1292de9b2ab52da7f (chacha20_poly1305.blood:1687)
+  [ 1] blood$std.crypto.gcm_open_hw$49de730229b854ff310b04ebcf4e2f26 (aes_gcm.blood:1091)
+
+=== Phase 4.2: tools/tls-audit-dump.sh (x86-64-v3, LTO=full) ===
+tls-audit-dump: staging binsec (binsec_harness.main) into /tmp/audit-dump-x64v3-full
+ok: load
+tls-audit-dump: emitting LLVM IR
+emit-ir: 62 shards -> /tmp/audit-dump-x64v3-full/ir
+tls-audit-dump: building release binary (lto=full, opt=compiler-default)
+ok: built binsec_harness.main -> /tmp/audit-dump-x64v3-full/bin/binsec_harness
+tls-audit-dump: disassembling with llvm-objdump -d
+tls-audit-dump: complete (/tmp/audit-dump-x64v3-full)
+
+--- SHA256SUMS verification ---
+ir/0055-shard_52.ll: OK
+ir/0056-shard_53.ll: OK
+ir/0057-shard_54.ll: OK
+ir/0058-shard_6.ll: OK
+ir/0059-shard_7.ll: OK
+ir/0060-shard_8.ll: OK
+ir/0061-shard_9.ll: OK
+ir/MANIFEST.txt: OK
+ir/bootstrap.sh: OK
+metadata.txt: OK
+
+--- IR barrier & volatile memset counts ---
+asm sideeffect (black_box barriers): 183
+llvm.memset.p0.i64 ... i1 true (volatile wipes): 552
+exported ct_* text symbols: 441
+
+--- Disassembly metadata & crypto-symbol div/idiv check ---
+git_head=3ccefec60fd0af105fd8d37257fc1477d52e45b1
+git_status=clean
+harness=binsec
+harness_src=tools/binsec/harness
+entry=binsec_harness.main
+mode=full
+target_requested=host-default
+target_triple=x86_64-pc-linux-gnu
+host_triple=x86_64-pc-linux-gnu
+host_uname=Linux 6.18.40.1-microsoft-standard-WSL2 x86_64
+blood_cpu=x86-64-v3
+binary_lto=full
+binary_opt=compiler-default
+ir_lto=off
+ir_opt=compiler-default
+blood_std_store=0
+blood_obj_cache=0
+blood_tool=blood
+blood_version=blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)
+cc_tool=clang
+cc_version=Ubuntu clang version 21.1.8 (6ubuntu1)
+objdump_tool=llvm-objdump
+objdump_version=Ubuntu LLVM version 21.1.8
+
+--- cc --version ---
+Ubuntu clang version 21.1.8 (6ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib/llvm-21/bin

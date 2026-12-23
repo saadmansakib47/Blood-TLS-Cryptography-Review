@@ -1,0 +1,33 @@
+["CT report"."Insecurity models".0x08d97e.public]
+rbp = ["0x000000000dfd522f"]
+rcx = ["0x000000003d6e8b0c"]
+["CT report"."Insecurity models".0x08d97e.secret1]
+sec_bit = ["0xde"]
+["CT report"."Insecurity models".0x08d97e.secret2]
+sec_bit = ["0x47"]
+["CT report"."Instructions status"]
+insecure = ["0x08d97e"]
+unknown = []
+[Exploration]
+instructions = 28
+max_depth = 23
+time = 0.0438108444214
+unique_insts = 33
+[Exploration.paths]
+pending = 0
+total = 2
+[Exploration.paths.completed]
+assertion_failure = 0
+cut = 0
+halt = 2
+unsatisfiable_assumption = 0
+[Exploration.paths.discontinued]
+enumeration_limit = 0
+error = 0
+max_depth = 0
+non_executable_code = 0
+unresolved_formula = 0
+[Exploration.topology]
+assertions = 0
+branches = 5
+jumps = 0

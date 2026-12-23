@@ -1,0 +1,36 @@
+[sse:info] Load section .tdata (0x00000000001ce600, 544)
+[sse:info] Load section .rodata (0x00000000000088a0, 118884)
+[checkct:result] Instruction 0x079045 has control flow leak (0.044s)
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          1
+               sat            1
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          2
+               sat            2
+               unsat          0
+               unknown        0
+               time           0.00
+               average        0.00
+             
+           Exploration
+             total paths                      2
+             completed/cut paths              2
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 10
+             max path depth                   50
+             visited instructions (unrolled)  55
+             visited instructions (static)    60
+             
+           
+[checkct:result] Program status is : insecure (0.045)
+[checkct:info] 2 visited paths covering 60 instructions
+[checkct:info] 9 / 10 control flow checks pass
+[checkct:info] 6 / 6 memory access checks pass
+[checkct:info] 0 / 0 division checks pass

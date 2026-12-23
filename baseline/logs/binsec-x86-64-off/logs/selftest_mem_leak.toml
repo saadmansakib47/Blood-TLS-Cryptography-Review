@@ -1,0 +1,35 @@
+["CT report"."Insecurity models".0x0afc8b.public]
+r14 = ["0x0000000006f70ee8"]
+r15 = ["0x00000000139d9f6d"]
+rbp = ["0x000000000dfd522f"]
+rbx = ["0x000000001485e788"]
+["CT report"."Insecurity models".0x0afc8b.secret1]
+sec_byte = ["0x95"]
+["CT report"."Insecurity models".0x0afc8b.secret2]
+sec_byte = ["0x76"]
+["CT report"."Instructions status"]
+insecure = ["0x0afc8b"]
+unknown = []
+[Exploration]
+instructions = 130
+max_depth = 130
+time = 0.0490219593048
+unique_insts = 140
+[Exploration.paths]
+pending = 0
+total = 1
+[Exploration.paths.completed]
+assertion_failure = 0
+cut = 0
+halt = 1
+unsatisfiable_assumption = 0
+[Exploration.paths.discontinued]
+enumeration_limit = 0
+error = 0
+max_depth = 0
+non_executable_code = 0
+unresolved_formula = 0
+[Exploration.topology]
+assertions = 0
+branches = 9
+jumps = 2

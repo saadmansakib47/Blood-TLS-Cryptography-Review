@@ -1,0 +1,59 @@
+[sse:info] Load section .tdata (0x00000000001ce600, 544)
+[sse:info] Load section .rodata (0x00000000000088a0, 118884)
+[checkct:result] Secret-erasure check failure @ 0x08981b (3.414s)
+                 @ :
+                    0x7ffefffffffffec0 : 0x00
+                  
+                 public :
+                    r12 : 0xffffffffffffffff
+                    r13 : 0xffffffffffffffff
+                    r14 : 0xffffffffffffffff
+                    r15 : 0xffffffffffffffff
+                    rbp : 0xffffffffffffffff
+                    rbx : 0xffffffffffffffff
+                    ymm0 : 0x000000000000000000000000000000000000000000000000000000000c25b330
+                    ymm1 : 0x0000000000000000000000000000000000000000000000000000000008f3b579
+                    ymm2 : 0x000000000000000000000000000000000000000000000000000000003eff92f2
+                    ymm3 : 0x000000000000000000000000000000000000000000000000000000003c92a0ac
+                    ymm4 : 0x00000000000000000000000000000000000000000000000000000000277030dc
+                  
+                 secret1 :
+                    sec_in : 0xffffffffffffffffffffffffffffffe7ffffffffffffffffffffffffffffffff
+                  
+                 secret2 :
+                    sec_in : 0xffffffffffffffffffffffffffffffe6ffffffffffffffffffffffffffffffff
+                  
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          4
+               sat            4
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          1
+               sat            1
+               unsat          0
+               unknown        0
+               time           0.18
+               average        0.18
+             
+           Exploration
+             total paths                      1
+             completed/cut paths              1
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 21
+             max path depth                   215
+             visited instructions (unrolled)  215
+             visited instructions (static)    12434
+             
+           
+[checkct:result] Program status is : insecure (3.414)
+[checkct:info] 1 visited path covering 12434 instructions
+[checkct:info] 25 / 25 control flow checks pass
+[checkct:info] 224 / 224 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+[checkct:info] 0 / 1 secret erasure checks pass

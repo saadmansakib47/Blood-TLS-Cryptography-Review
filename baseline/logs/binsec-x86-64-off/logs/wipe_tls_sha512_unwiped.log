@@ -1,0 +1,83 @@
+[sse:info] Load section .tdata (0x00000000001ce600, 544)
+[sse:info] Load section .rodata (0x00000000000088a0, 118884)
+[checkct:result] Secret-erasure check failure @ 0x0a37d3 (3.648s)
+                 @ :
+                    0x7ffefffffffffbbf : 0x00
+                    0x7ffefffffffffd79 : 0x5d
+                    0x7ffefffffffffd7a : 0x5d
+                    0x7ffefffffffffd7b : 0x5c
+                    0x7ffefffffffffd7c : 0x5c
+                    0x7ffefffffffffd7d : 0x5c
+                    0x7ffefffffffffd7e : 0x5c
+                    0x7ffefffffffffd7f : 0x5c
+                    0x7ffefffffffffe51 : 0x5c
+                    0x7ffefffffffffe52 : 0x5c
+                    0x7ffefffffffffe53 : 0x5c
+                    0x7ffefffffffffe54 : 0x5c
+                    0x7ffefffffffffe55 : 0x5c
+                    0x7ffefffffffffe56 : 0x5c
+                    0x7ffefffffffffe57 : 0x5c
+                    0x7ffefffffffffec9 : 0x5c
+                    0x7ffefffffffffeca : 0x5c
+                    0x7ffefffffffffecb : 0x5c
+                    0x7ffefffffffffecc : 0x5c
+                    0x7ffefffffffffecd : 0x5c
+                    0x7ffefffffffffece : 0x5c
+                    0x7ffefffffffffecf : 0x5c
+                    0x7ffefffffffffed2 : 0x5c
+                    0x7ffefffffffffed3 : 0x5c
+                    0x7ffefffffffffed4 : 0x5c
+                    0x7ffefffffffffed5 : 0x5c
+                    0x7ffefffffffffed6 : 0x5c
+                    0x7ffefffffffffed7 : 0x5c
+                  
+                 public :
+                    r12 : 0xffffffffffffffff
+                    r13 : 0xffffffffffffffff
+                    r14 : 0xffffffffffffffff
+                    r15 : 0xffffffffffffffff
+                    rbp : 0xffffffffffffffff
+                    rbx : 0xffffffffffffffff
+                    ymm0 : 0x00000000000000000000000000000000000000000000000000000000160d6c94
+                    ymm1 : 0x000000000000000000000000000000000000000000000000000000001823bd1c
+                  
+                 secret1 :
+                    sec_block : 0x5cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+                  
+                 secret2 :
+                    sec_block : 0x5dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+                  
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          9
+               sat            9
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          1
+               sat            1
+               unsat          0
+               unknown        0
+               time           0.30
+               average        0.30
+             
+           Exploration
+             total paths                      1
+             completed/cut paths              1
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 581
+             max path depth                   281
+             visited instructions (unrolled)  281
+             visited instructions (static)    12516
+             
+           
+[checkct:result] Program status is : insecure (3.648)
+[checkct:info] 1 visited path covering 12516 instructions
+[checkct:info] 590 / 590 control flow checks pass
+[checkct:info] 1443 / 1443 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+[checkct:info] 0 / 1 secret erasure checks pass

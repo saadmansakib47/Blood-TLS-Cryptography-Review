@@ -1,0 +1,84 @@
+[sse:info] Load section .tdata (0x00000000001ce600, 544)
+[sse:info] Load section .rodata (0x00000000000088a0, 118884)
+[checkct:result] Secret-erasure check failure @ 0x089600 (3.949s)
+                 @ :
+                    0x7ffefffffffff999 : 0x00
+                    0x7ffefffffffff99a : 0x00
+                    0x7ffefffffffff99b : 0x00
+                    0x7ffefffffffff99c : 0x00
+                    0x7ffefffffffff99d : 0x00
+                    0x7ffefffffffff99e : 0x00
+                    0x7ffefffffffff99f : 0x00
+                    0x7ffefffffffffa79 : 0x00
+                    0x7ffefffffffffa7a : 0x00
+                    0x7ffefffffffffa7b : 0x00
+                    0x7ffefffffffffa7c : 0x00
+                    0x7ffefffffffffa7d : 0x00
+                    0x7ffefffffffffa7e : 0x00
+                    0x7ffefffffffffa7f : 0x00
+                    0x7ffefffffffffd98 : 0x00
+                  
+                 public :
+                    r12 : 0xffffffffffffffff
+                    r13 : 0xffffffffffffffff
+                    r14 : 0xffffffffffffffff
+                    r15 : 0xffffffffffffffff
+                    rbp : 0xffffffffffffffff
+                    rbx : 0xffffffffffffffff
+                    ymm0 : 0x000000000000000000000000000000000000000000000000000000001a356dfb
+                    ymm1 : 0x000000000000000000000000000000000000000000000000000000001fa53f9e
+                    ymm10 : 0x000000000000000000000000000000000000000000000000000000002d621652
+                    ymm11 : 0x000000000000000000000000000000000000000000000000000000000e7355a2
+                    ymm12 : 0x0000000000000000000000000000000000000000000000000000000017dac68b
+                    ymm13 : 0x00000000000000000000000000000000000000000000000000000000023fb1c7
+                    ymm14 : 0x00000000000000000000000000000000000000000000000000000000203ae9db
+                    ymm15 : 0x000000000000000000000000000000000000000000000000000000003ef3160a
+                    ymm2 : 0x000000000000000000000000000000000000000000000000000000003c9f3f5a
+                    ymm3 : 0x000000000000000000000000000000000000000000000000000000000dfaa966
+                    ymm4 : 0x0000000000000000000000000000000000000000000000000000000032f1897f
+                    ymm5 : 0x0000000000000000000000000000000000000000000000000000000034e31e17
+                    ymm6 : 0x0000000000000000000000000000000000000000000000000000000013d1eefb
+                    ymm7 : 0x0000000000000000000000000000000000000000000000000000000037cf09b6
+                    ymm8 : 0x000000000000000000000000000000000000000000000000000000001bd85c86
+                    ymm9 : 0x000000000000000000000000000000000000000000000000000000000e2c083d
+                  
+                 secret1 :
+                    sec_in : 0xffffffffffffffffffffffffffffff39ffffffffffffffffffffffffffffffff
+                  
+                 secret2 :
+                    sec_in : 0xffffffffffffffffffffffffffffff38ffffffffffffffffffffffffffffffff
+                  
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          14
+               sat            14
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          1
+               sat            1
+               unsat          0
+               unknown        0
+               time           0.75
+               average        0.75
+             
+           Exploration
+             total paths                      1
+             completed/cut paths              1
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 887
+             max path depth                   8209
+             visited instructions (unrolled)  8209
+             visited instructions (static)    14711
+             
+           
+[checkct:result] Program status is : insecure (3.949)
+[checkct:info] 1 visited path covering 14711 instructions
+[checkct:info] 901 / 901 control flow checks pass
+[checkct:info] 2960 / 2960 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+[checkct:info] 0 / 1 secret erasure checks pass

@@ -1,0 +1,113 @@
+[sse:info] Load section .tdata (0x00000000001ce600, 544)
+[sse:info] Load section .rodata (0x00000000000088a0, 118884)
+[checkct:result] Secret-erasure check failure @ 0x0ab320 (4.249s)
+                 @ :
+                    0x7ffeffffffffeeb9 : 0x00
+                    0x7ffeffffffffeeba : 0x00
+                    0x7ffeffffffffeebb : 0x00
+                    0x7ffeffffffffeebc : 0x00
+                    0x7ffeffffffffeebd : 0x00
+                    0x7ffeffffffffeebe : 0x00
+                    0x7ffeffffffffeebf : 0x00
+                    0x7ffeffffffffef91 : 0x00
+                    0x7ffeffffffffef92 : 0x00
+                    0x7ffeffffffffef93 : 0x00
+                    0x7ffeffffffffef94 : 0x00
+                    0x7ffeffffffffef95 : 0x00
+                    0x7ffeffffffffef96 : 0x00
+                    0x7ffeffffffffef97 : 0x00
+                    0x7ffefffffffff3e3 : 0xff
+                    0x7ffefffffffff3e4 : 0xff
+                    0x7ffefffffffff3e5 : 0xff
+                    0x7ffefffffffff3e6 : 0xff
+                    0x7ffefffffffff3e7 : 0xff
+                    0x7ffefffffffff3e8 : 0xff
+                    0x7ffefffffffff3e9 : 0xff
+                    0x7ffefffffffff531 : 0x00000000
+                    0x7ffefffffffff535 : 0x000000
+                    0x7ffefffffffffc31 : 0xff
+                    0x7ffefffffffffc32 : 0xff
+                    0x7ffefffffffffc33 : 0xff
+                    0x7ffefffffffffc34 : 0xff
+                    0x7ffefffffffffc35 : 0xff
+                    0x7ffefffffffffc36 : 0xff
+                    0x7ffefffffffffc37 : 0xff
+                    0x7ffefffffffffca1 : 0x00
+                    0x7ffefffffffffed1 : 0xff
+                    0x7ffefffffffffed2 : 0xff
+                    0x7ffefffffffffed3 : 0xff
+                    0x7ffefffffffffed4 : 0xff
+                    0x7ffefffffffffed5 : 0xff
+                    0x7ffefffffffffed6 : 0xff
+                    0x7ffefffffffffed7 : 0xff
+                    0x7ffefffffffffeda : 0xff
+                    0x7ffefffffffffedb : 0xff
+                    0x7ffefffffffffedc : 0xff
+                    0x7ffefffffffffedd : 0xff
+                    0x7ffefffffffffede : 0xff
+                    0x7ffefffffffffedf : 0xff
+                  
+                 public :
+                    r12 : 0xffffffffffffffff
+                    r13 : 0xffffffffffffffff
+                    r14 : 0xffffffffffffffff
+                    r15 : 0xffffffffffffffff
+                    rbp : 0xffffffffffffffff
+                    rbx : 0xffffffffffffffff
+                    ymm0 : 0x000000000000000000000000000000000000000000000000000000001a356dfb
+                    ymm1 : 0x000000000000000000000000000000000000000000000000000000003893eafb
+                    ymm10 : 0x00000000000000000000000000000000000000000000000000000000050e67ad
+                    ymm11 : 0x000000000000000000000000000000000000000000000000000000001f49eb6a
+                    ymm12 : 0x000000000000000000000000000000000000000000000000000000000b28ba6e
+                    ymm13 : 0x000000000000000000000000000000000000000000000000000000001340cfbe
+                    ymm14 : 0x000000000000000000000000000000000000000000000000000000001fbd0cd1
+                    ymm15 : 0x000000000000000000000000000000000000000000000000000000002f61387e
+                    ymm2 : 0x0000000000000000000000000000000000000000000000000000000016b7549e
+                    ymm3 : 0x0000000000000000000000000000000000000000000000000000000002d91bf3
+                    ymm4 : 0x0000000000000000000000000000000000000000000000000000000015d0e6ca
+                    ymm5 : 0x000000000000000000000000000000000000000000000000000000002111088d
+                    ymm6 : 0x0000000000000000000000000000000000000000000000000000000005a218c0
+                    ymm7 : 0x0000000000000000000000000000000000000000000000000000000005602963
+                    ymm8 : 0x000000000000000000000000000000000000000000000000000000000d584069
+                    ymm9 : 0x000000000000000000000000000000000000000000000000000000003a3ab0cc
+                  
+                 secret1 :
+                    sec_block : 0xffffffffffffeeffffffffffffffffffffffffffffffffffffffffffffffffff
+                  
+                 secret2 :
+                    sec_block : 0xffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffff
+                  
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          21
+               sat            21
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          1
+               sat            1
+               unsat          0
+               unknown        0
+               time           0.51
+               average        0.51
+             
+           Exploration
+             total paths                      1
+             completed/cut paths              1
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 2670
+             max path depth                   8341
+             visited instructions (unrolled)  8341
+             visited instructions (static)    16501
+             
+           
+[checkct:result] Program status is : insecure (4.249)
+[checkct:info] 1 visited path covering 16501 instructions
+[checkct:info] 2691 / 2691 control flow checks pass
+[checkct:info] 6760 / 6760 memory access checks pass
+[checkct:info] 0 / 0 division checks pass
+[checkct:info] 0 / 1 secret erasure checks pass

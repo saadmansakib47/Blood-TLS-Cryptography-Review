@@ -1,0 +1,35 @@
+["CT report"."Insecurity models".0x079045.public]
+r10 = ["0x000000000aacd2ef"]
+r8 = ["0x000000002c3db47f"]
+r9 = ["0x0000000017f3c0f4"]
+rbp = ["0x000000000dfd522f"]
+["CT report"."Insecurity models".0x079045.secret1]
+sec_byte = ["0x42"]
+["CT report"."Insecurity models".0x079045.secret2]
+sec_byte = ["0xff"]
+["CT report"."Instructions status"]
+insecure = ["0x079045"]
+unknown = []
+[Exploration]
+instructions = 55
+max_depth = 50
+time = 0.0447318553925
+unique_insts = 60
+[Exploration.paths]
+pending = 0
+total = 2
+[Exploration.paths.completed]
+assertion_failure = 0
+cut = 0
+halt = 2
+unsatisfiable_assumption = 0
+[Exploration.paths.discontinued]
+enumeration_limit = 0
+error = 0
+max_depth = 0
+non_executable_code = 0
+unresolved_formula = 0
+[Exploration.topology]
+assertions = 0
+branches = 10
+jumps = 0

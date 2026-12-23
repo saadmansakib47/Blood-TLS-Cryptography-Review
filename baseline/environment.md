@@ -34,7 +34,8 @@ This document records the frozen upstream commit and the review environment per 
 | `go` | `go1.26.8 linux/amd64` |
 | `jq` | `jq-1.8.1` |
 | `blood` (seed) | `blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)` |
-| `docker` / `binsec` | not installed yet |
+| `docker` | `Docker version 29.1.3, build 29.1.3-0ubuntu4.1` |
+| `binsec` | `binsec/binsec@sha256:09b9e4387d108777ded752dbb6ba3887dff2126656563c03db8c464e55bcd819` (`dfe4739`, `bitwuzla:native`) |
 
 *(Update this table once toolchains and the Blood compiler seed are installed in Step 0.4.)*
 

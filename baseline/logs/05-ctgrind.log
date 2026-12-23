@@ -1,0 +1,22 @@
+ok: built ctgrind.main -> /tmp/tmp.soaVSJJkr2/ctgrind
+ctgrind: ok   lint-driver — exit 0
+ctgrind: ok   test-driver — exit 0
+ctgrind: ok   lint-harness — exit 0
+ctgrind: building harness (BLOOD_CPU=x86-64-v3, BLOOD_LTO=off, BLOOD_STD_STORE=0)
+ctgrind: ok   build — exit 0
+ctgrind: ok   native-guard — exit 3 (refused outside Valgrind)
+ctgrind: ok   selftest-branch-leak — exit 42 (1/1 context, branch taint)
+ctgrind: ok   selftest-mem-leak — exit 42 (1/1 context, address taint)
+ctgrind: ok   crypto-tls-all — exit 0 (33 suites, 0 Memcheck errors)
+ctgrind: FAIL known-tls-ec-mul — unexpected Valgrind error context #2 outside documented baseline (ERROR SUMMARY: 3 errors from 3 contexts (suppressed: 0 from 0))
+::warning::ctgrind known-issue tls-ecdsa-sign: ERROR SUMMARY: 16 errors from 16 contexts (suppressed: 0 from 0) (pkg/tls/ecdsa.blood, pkg/tls/sign.blood (SignNonce, ecdsa_*_sign_inner, sign_der_integer)) — scalar/nonce range checks, RFC 6979 r/s==0 retry, and public DER (r,s) serialization lack declassification hooks; 0 errors in ladder/inversion
+ctgrind: WARN known-tls-ecdsa-sign — ERROR SUMMARY: 16 errors from 16 contexts (suppressed: 0 from 0) (pkg/tls/ecdsa.blood, pkg/tls/sign.blood (SignNonce, ecdsa_*_sign_inner, sign_der_integer))
+::warning::ctgrind known-issue tls-rsa-pss: ERROR SUMMARY: 44 errors from 44 contexts (suppressed: 0 from 0) (pkg/tls/rsa_sign.blood (rsa_private_validate incl. inlined rsa_ct_is_zero, rsa_pss_sign_secret, rsa_crt_sign n0inv); mont.blood (mont_n0inv); rsa.blood (rsa_below)) — load-time rsa_private_validate and mont_n0inv requires, plus sign-time n0inv check and Bellcore fault check; 0 errors in rsa_ct_probable_prime, rsa_ct_exp_mod, rsa_ct_mod_bits, or CRT blinding
+ctgrind: WARN known-tls-rsa-pss — ERROR SUMMARY: 44 errors from 44 contexts (suppressed: 0 from 0) (pkg/tls/rsa_sign.blood (rsa_private_validate incl. inlined rsa_ct_is_zero, rsa_pss_sign_secret, rsa_crt_sign n0inv); mont.blood (mont_n0inv); rsa.blood (rsa_below))
+::warning::ctgrind known-issue tls-record-open: ERROR SUMMARY: 1586 errors from 55 contexts (suppressed: 0 from 0) (pkg/tls/record.blood (HalfConn.open for AES-128-GCM, AES-256-GCM, ChaCha20-Poly1305); std/crypto/{aes_gcm,chacha20_poly1305}.blood via AeadKey.open; std/bytes.blood via HalfConn.open/copy_open_output) — single-bit AEAD tag checks, post-auth padding-index decode/truncation, and post-audit copy_open_output reads; 0 errors in rec_last_nonzero
+ctgrind: WARN known-tls-record-open — ERROR SUMMARY: 1586 errors from 55 contexts (suppressed: 0 from 0) (pkg/tls/record.blood (HalfConn.open for AES-128-GCM, AES-256-GCM, ChaCha20-Poly1305); std/crypto/{aes_gcm,chacha20_poly1305}.blood via AeadKey.open; std/bytes.blood via HalfConn.open/copy_open_output)
+ctgrind: ok   objdump-div — std.crypto=296/109405, tls=154/61720, harness=46/45783 (syms/insns); div=0, idiv=0 (0 violations)
+ctgrind: emitting aarch64-unknown-linux-gnu LLVM IR for udiv/sdiv gate (BLOOD_STD_STORE=0)
+ctgrind: ok   objdump-arm64-div — std.crypto=662/131637, tls=289/57283, harness=54/52706 (syms/insns); udiv=0, sdiv=0 (0 violations)
+ctgrind: logs written to /mnt/e/Projects/Blood_TLS_Cryptography_Audit/baseline/logs/ctgrind-x86-64-v3-off
+CTGRIND_RC=1

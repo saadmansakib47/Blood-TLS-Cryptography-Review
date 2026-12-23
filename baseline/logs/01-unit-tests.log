@@ -1,0 +1,42 @@
+=== blood version ===
+blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)
+=== clang version ===
+Ubuntu clang version 21.1.8 (6ubuntu1)
+=== blood check ===
+ok: check
+CHECK_RC=0
+=== blood lint ===
+std.Redacted: advice lint[unmarked_copy] (std.Redacted): `struct` holds only values that copy, and is not declared `@derive(Copy)` | fix: add `@derive(Copy)` and its reads keep copying; left unmarked, a read will move it
+std.crypto.Sha1: advice lint[large_copy_struct] (std.crypto.Sha1): `@derive(Copy)` struct `std.crypto.Sha1` is 104 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+std.crypto.Sha256: advice lint[large_copy_struct] (std.crypto.Sha256): `@derive(Copy)` struct `std.crypto.Sha256` is 120 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+std.crypto.Sha384: advice lint[large_copy_struct] (std.crypto.Sha384): `@derive(Copy)` struct `std.crypto.Sha384` is 216 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+std.crypto.Sha512: advice lint[large_copy_struct] (std.crypto.Sha512): `@derive(Copy)` struct `std.crypto.Sha512` is 216 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+tls.Cert: advice lint[large_copy_struct] (tls.Cert): `@derive(Copy)` struct `tls.Cert` is 120 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+pkg/tls/types.blood:831:1: advice lint[banned_knob_name] (tls.ServerConfig.wipe): public parameter `cfg` on `tls.ServerConfig.wipe` uses abbreviated knob name `cfg` | fix: rename `cfg` to `config`
+pkg/tls/types.blood:1068:1: advice lint[lex_stutter_type] (tls.TlsHandshake): public struct `tls.TlsHandshake` repeats its namespace segment | fix: rename to `Handshake` (qualification already names the package)
+pkg/tls/handshake.blood:852:1: advice lint[banned_knob_name] (tls.TlsHandshake.client): public parameter `cfg` on `tls.TlsHandshake.client` uses abbreviated knob name `cfg` | fix: rename `cfg` to `config`
+pkg/tls/types.blood:882:1: advice lint[lex_stutter_type] (tls.TlsServer): public struct `tls.TlsServer` repeats its namespace segment | fix: rename to `Server` (qualification already names the package)
+pkg/tls/handshake/server.blood:46:1: advice lint[banned_knob_name] (tls.TlsServer.from_config): public parameter `cfg` on `tls.TlsServer.from_config` uses abbreviated knob name `cfg` | fix: rename `cfg` to `config`
+tls.Verified: advice lint[large_copy_struct] (tls.Verified): `@derive(Copy)` struct `tls.Verified` is 128 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+pkg/tls/io/stream.blood:93:1: advice lint[banned_knob_name] (tls.io.Handshake.client): public parameter `cfg` on `tls.io.Handshake.client` uses abbreviated knob name `cfg` | fix: rename `cfg` to `config`
+pkg/tls/io/stream.blood:76:1: advice lint[banned_knob_name] (tls.io.Handshake.client_manual): public parameter `cfg` on `tls.io.Handshake.client_manual` uses abbreviated knob name `cfg` | fix: rename `cfg` to `config`
+tls.EcCurve: advice lint[large_copy_struct] (tls.EcCurve): `@derive(Copy)` struct `tls.EcCurve` is 464 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+tls.EcDomain: advice lint[large_copy_struct] (tls.EcDomain): `@derive(Copy)` struct `tls.EcDomain` is 248 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+tls.EcMod: advice lint[large_copy_struct] (tls.EcMod): `@derive(Copy)` struct `tls.EcMod` is 160 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+tls.P384Aff: advice lint[large_copy_struct] (tls.P384Aff): `@derive(Copy)` struct `tls.P384Aff` is 96 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+tls.hs_flight_message: advice lint[unused_fails] (tls.hs_flight_message): `fails { tls.CertRejected }` is never raised: nothing in `tls.hs_flight_message` fails with or propagates it | fix: drop `tls.CertRejected` from the `fails` row, or allow `unused_fails` in blood-lint.json
+tls.sht_share_outcome: advice lint[unused_fails] (tls.sht_share_outcome): `fails { tls.Error }` is never raised: nothing in `tls.sht_share_outcome` fails with or propagates it | fix: drop `tls.Error` from the `fails` row, or allow `unused_fails` in blood-lint.json
+tls.io.connected: advice lint[unused_needs] (tls.io.connected): `needs { std.test.Asserts }` is never used: no service op, call, closure or layer in `tls.io.connected` reaches it | fix: drop `std.test.Asserts` from the `needs` row so callers stop providing it, or allow `unused_needs` in blood-lint.json
+tls.X509Exts: advice lint[unmarked_copy] (tls.X509Exts): `struct` holds only values that copy, and is not declared `@derive(Copy)` | fix: add `@derive(Copy)` and its reads keep copying; left unmarked, a read will move it
+tls.X509Link: advice lint[large_copy_struct] (tls.X509Link): `@derive(Copy)` struct `tls.X509Link` is 128 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+tls.xwt_composed_pkcs8: advice lint[unused_fails] (tls.xwt_composed_pkcs8): `fails { tls.CertWriteError }` is never raised: nothing in `tls.xwt_composed_pkcs8` fails with or propagates it | fix: drop `tls.CertWriteError` from the `fails` row, or allow `unused_fails` in blood-lint.json
+std.crypto.EdCached: advice lint[large_copy_struct] (std.crypto.EdCached): `@derive(Copy)` struct `std.crypto.EdCached` is 128 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+std.crypto.EdDecoded: advice lint[large_copy_struct] (std.crypto.EdDecoded): `@derive(Copy)` struct `std.crypto.EdDecoded` is 160 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+std.crypto.EdNiels: advice lint[large_copy_struct] (std.crypto.EdNiels): `@derive(Copy)` struct `std.crypto.EdNiels` is 96 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+std.crypto.EdP1P1: advice lint[large_copy_struct] (std.crypto.EdP1P1): `@derive(Copy)` struct `std.crypto.EdP1P1` is 128 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+std.crypto.EdP2: advice lint[large_copy_struct] (std.crypto.EdP2): `@derive(Copy)` struct `std.crypto.EdP2` is 96 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+std.crypto.EdPoint: advice lint[large_copy_struct] (std.crypto.EdPoint): `@derive(Copy)` struct `std.crypto.EdPoint` is 128 bytes (limit 64 bytes) | fix: remove `Copy` from `@derive(...)` so values move instead of copying implicitly (parameters borrow by default), or allow `large_copy_struct` in blood-lint.json
+LINT_RC=0
+=== blood test BLOOD_RT_SCRUB=1 BLOOD_RT_NOCACHE=1 ===
+ok listed=0 picked=764 executed=764 passed=764 failed=0 skipped=0 refused=0
+TEST_RC=0

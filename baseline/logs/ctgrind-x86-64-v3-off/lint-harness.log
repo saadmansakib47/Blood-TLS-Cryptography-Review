@@ -1,0 +1,1 @@
+harness/extra.blood:10:5: advice lint[indexed_for_mut] (ctgrind_harness.fill_b3_pattern): indexed loop mutates `dst` element by element; iterate it directly with `for ... in mut dst` | fix: use `for elem in mut dst { ... }` instead of indexing by the loop counter

@@ -1,0 +1,62 @@
+ok: load
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=12 executed=12 passed=12 failed=0 skipped=0 refused=0
+ok: built wycheproof.main -> wycheproof
+From https://github.com/C2SP/wycheproof
+ * branch            cb2308fa39a7451e03405ef4796d62dc9924d82d -> FETCH_HEAD
+ok   aes_gcm_test.json passed=137 skipped=179 failed=0
+ok   chacha20_counter_test.json passed=14 skipped=28 failed=0
+ok   chacha20_poly1305_test.json passed=325 skipped=0 failed=0
+ok   ecdh_secp256r1_ecpoint_test.json passed=355 skipped=0 failed=0
+ok   ecdh_secp256r1_test.json passed=612 skipped=0 failed=0
+ok   ecdh_secp384r1_ecpoint_test.json passed=790 skipped=0 failed=0
+ok   ecdh_secp384r1_test.json passed=1047 skipped=0 failed=0
+ok   ecdsa_secp256r1_sha256_test.json passed=484 skipped=0 failed=0
+ok   ecdsa_secp256r1_sha3_256_test.json passed=482 skipped=0 failed=0
+ok   ecdsa_secp256r1_sha3_512_test.json passed=548 skipped=0 failed=0
+ok   ecdsa_secp256r1_sha512_test.json passed=554 skipped=0 failed=0
+ok   ecdsa_secp256r1_shake128_test.json passed=480 skipped=0 failed=0
+ok   ecdsa_secp384r1_sha256_test.json passed=472 skipped=0 failed=0
+ok   ecdsa_secp384r1_sha384_test.json passed=504 skipped=0 failed=0
+ok   ecdsa_secp384r1_sha3_384_test.json passed=504 skipped=0 failed=0
+ok   ecdsa_secp384r1_sha3_512_test.json passed=536 skipped=0 failed=0
+ok   ecdsa_secp384r1_sha512_test.json passed=542 skipped=0 failed=0
+ok   ecdsa_secp384r1_shake256_test.json passed=538 skipped=0 failed=0
+ok   ed25519_test.json passed=210 skipped=0 failed=0
+ok   hkdf_sha256_test.json passed=86 skipped=0 failed=0
+ok   hkdf_sha384_test.json passed=83 skipped=0 failed=0
+ok   hkdf_sha512_test.json passed=83 skipped=0 failed=0
+ok   hmac_sha1_test.json passed=170 skipped=0 failed=0
+ok   hmac_sha256_test.json passed=174 skipped=0 failed=0
+ok   hmac_sha384_test.json passed=174 skipped=0 failed=0
+ok   hmac_sha512_test.json passed=174 skipped=0 failed=0
+ok   rsa_pss_2048_sha256_mgf1_32_params_test.json passed=108 skipped=0 failed=0
+ok   rsa_pss_2048_sha256_mgf1_32_test.json passed=108 skipped=0 failed=0
+ok   rsa_pss_2048_sha384_mgf1_48_test.json passed=141 skipped=0 failed=0
+ok   rsa_pss_3072_sha256_mgf1_32_params_test.json passed=108 skipped=0 failed=0
+ok   rsa_pss_3072_sha256_mgf1_32_test.json passed=108 skipped=0 failed=0
+ok   rsa_pss_4096_sha256_mgf1_32_test.json passed=108 skipped=0 failed=0
+ok   rsa_pss_4096_sha384_mgf1_48_test.json passed=141 skipped=0 failed=0
+ok   rsa_pss_4096_sha512_mgf1_64_params_test.json passed=179 skipped=0 failed=0
+ok   rsa_pss_4096_sha512_mgf1_64_test.json passed=179 skipped=0 failed=0
+ok   rsa_pss_misc_params_test.json passed=3 skipped=147 failed=0
+ok   rsa_pss_misc_test.json passed=3 skipped=147 failed=0
+ok   rsa_signature_2048_sha256_test.json passed=257 skipped=2 failed=0
+ok   rsa_signature_2048_sha384_test.json passed=258 skipped=0 failed=0
+ok   rsa_signature_2048_sha512_test.json passed=258 skipped=1 failed=0
+ok   rsa_signature_3072_sha256_test.json passed=258 skipped=1 failed=0
+ok   rsa_signature_3072_sha384_test.json passed=259 skipped=0 failed=0
+ok   rsa_signature_3072_sha512_test.json passed=259 skipped=1 failed=0
+ok   rsa_signature_4096_sha256_test.json passed=258 skipped=0 failed=0
+ok   rsa_signature_4096_sha384_test.json passed=259 skipped=0 failed=0
+ok   rsa_signature_4096_sha512_test.json passed=259 skipped=0 failed=0
+ok   rsa_signature_8192_sha256_test.json passed=258 skipped=0 failed=0
+ok   rsa_signature_8192_sha384_test.json passed=259 skipped=0 failed=0
+ok   rsa_signature_8192_sha512_test.json passed=259 skipped=0 failed=0
+ok   siphash_1_3_test.json passed=40 skipped=0 failed=0
+ok   siphash_2_4_test.json passed=40 skipped=0 failed=0
+ok   x25519_test.json passed=518 skipped=0 failed=0
+ok   blake3_test_vectors.json passed=105 skipped=0 failed=0
+wycheproof: suites=53 rev=cb2308fa39a7 passed=15068 skipped=506 failed=0
+WYCHEPROOF_RC=0

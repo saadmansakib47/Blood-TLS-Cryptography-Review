@@ -1,0 +1,366 @@
+==14866== Memcheck, a memory error detector
+==14866== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==14866== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==14866== Command: /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness --known-tls-record-open
+==14866== Parent PID: 14636
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40E9FAD: blood$std.crypto.gcm_open_hw$49de730229b854ff310b04ebcf4e2f26 (aes_gcm.blood:1091)
+==14866==    by 0x40EA847: blood$std.crypto.gcm_open_precomputed$6e9f4c5817e0d7f4ac58307adefd55c6 (aes_gcm.blood:1319)
+==14866==    by 0x404FC08: std.crypto.AesGcmKey.open (aes_gcm.blood:1589)
+==14866==    by 0x404FC08: blood$tls_tls.AeadKey.open$76299f2167e030929f08e90fb225a666 (aead.blood:215)
+==14866==    by 0x407EE79: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:234)
+==14866==    by 0x40439D8: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:628)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EEC4: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:240)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF80C: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF811: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Use of uninitialised value of size 8
+==14866==    at 0x40BF816: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EED6: tls.RecordKind.from_code (types.blood:533)
+==14866==    by 0x407EED6: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EEE1: tls.RecordKind.from_code (types.blood:533)
+==14866==    by 0x407EEE1: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40B2B17: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:158)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499A9D0: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499A9F2: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Use of uninitialised value of size 8
+==14866==    at 0x499A9E0: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043A59: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:631)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40B4244: blood$std.crypto.chacha20_poly1305_open$c3047e007466eca1292de9b2ab52da7f (chacha20_poly1305.blood:1697)
+==14866==    by 0x404FC3C: blood$tls_tls.AeadKey.open$76299f2167e030929f08e90fb225a666 (aead.blood:218)
+==14866==    by 0x407EE79: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:234)
+==14866==    by 0x4043CEA: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:641)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40B4244: blood$std.crypto.chacha20_poly1305_open$c3047e007466eca1292de9b2ab52da7f (chacha20_poly1305.blood:1697)
+==14866==    by 0x404FC3C: blood$tls_tls.AeadKey.open$76299f2167e030929f08e90fb225a666 (aead.blood:218)
+==14866==    by 0x407EE79: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:234)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EEC4: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:240)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF80C: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF811: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Use of uninitialised value of size 8
+==14866==    at 0x40BF816: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EED6: tls.RecordKind.from_code (types.blood:533)
+==14866==    by 0x407EED6: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EEE1: tls.RecordKind.from_code (types.blood:533)
+==14866==    by 0x407EEE1: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40B2B17: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:158)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499A9D0: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499A9F2: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Use of uninitialised value of size 8
+==14866==    at 0x499A9E0: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499AA16: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499AA64: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499AAA7: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499AAB6: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499AAC2: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499AADE: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4043D62: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:644)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40B4519: blood$std.crypto.chacha20_poly1305_open$c3047e007466eca1292de9b2ab52da7f (chacha20_poly1305.blood:1687)
+==14866==    by 0x404FC3C: blood$tls_tls.AeadKey.open$76299f2167e030929f08e90fb225a666 (aead.blood:218)
+==14866==    by 0x407EE79: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:234)
+==14866==    by 0x4043FDC: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:656)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40B4519: blood$std.crypto.chacha20_poly1305_open$c3047e007466eca1292de9b2ab52da7f (chacha20_poly1305.blood:1687)
+==14866==    by 0x404FC3C: blood$tls_tls.AeadKey.open$76299f2167e030929f08e90fb225a666 (aead.blood:218)
+==14866==    by 0x407EE79: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:234)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EEC4: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:240)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF80C: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF811: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Use of uninitialised value of size 8
+==14866==    at 0x40BF816: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EED6: tls.RecordKind.from_code (types.blood:533)
+==14866==    by 0x407EED6: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EEE1: tls.RecordKind.from_code (types.blood:533)
+==14866==    by 0x407EEE1: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40B2B17: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:158)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499A9D0: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499A9F2: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Use of uninitialised value of size 8
+==14866==    at 0x499A9E0: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x4044055: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:659)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EEC4: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:240)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF80C: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF811: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Use of uninitialised value of size 8
+==14866==    at 0x40BF816: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:807)
+==14866==    by 0x407EED3: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EED6: tls.RecordKind.from_code (types.blood:533)
+==14866==    by 0x407EED6: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x407EEE1: tls.RecordKind.from_code (types.blood:533)
+==14866==    by 0x407EEE1: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:241)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40B2B17: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:158)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499A9D0: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x499A9F2: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Use of uninitialised value of size 8
+==14866==    at 0x499A9E0: memset (vg_replace_strmem.c:1391)
+==14866==    by 0x40B2B3B: blood$std.bytes.Bytes.truncate_zeroize$ded336d39d6e18dc9845f6cf6aad0a79 (bytes.blood:160)
+==14866==    by 0x407EF1C: blood$tls_tls.HalfConn.open$1f892a546c2f9be5db5c4021c51d8e69 (record.blood:244)
+==14866==    by 0x40442B3: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:673)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF80C: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+==14866==    by 0x40459AF: blood$ctgrind_harness_ctgrind_harness.copy_open_output$efc230d88606f22881734cbeaace00c1 (tls.blood:574)
+==14866==    by 0x40443CF: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:682)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF80C: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+==14866==    by 0x40459AF: blood$ctgrind_harness_ctgrind_harness.copy_open_output$efc230d88606f22881734cbeaace00c1 (tls.blood:574)
+==14866==    by 0x404452D: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:692)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF80C: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+==14866==    by 0x40459AF: blood$ctgrind_harness_ctgrind_harness.copy_open_output$efc230d88606f22881734cbeaace00c1 (tls.blood:574)
+==14866==    by 0x4044669: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:702)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== Conditional jump or move depends on uninitialised value(s)
+==14866==    at 0x40BF80C: blood$std.bytes.Bytes.byte$9a5c91d5e71c763d75d1d3dd84774f6c (bytes.blood:806)
+==14866==    by 0x40459AF: blood$ctgrind_harness_ctgrind_harness.copy_open_output$efc230d88606f22881734cbeaace00c1 (tls.blood:574)
+==14866==    by 0x4044773: blood$ctgrind_harness_ctgrind_harness.audit_tls_record_open_a35cb60e4e$93e49e2ef0899382e159f36d7e0ce006 (tls.blood:712)
+==14866==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14866== 
+==14866== 
+==14866== HEAP SUMMARY:
+==14866==     in use at exit: 0 bytes in 0 blocks
+==14866==   total heap usage: 20 allocs, 20 frees, 5,797 bytes allocated
+==14866== 
+==14866== All heap blocks were freed -- no leaks are possible
+==14866== 
+==14866== For lists of detected and suppressed errors, rerun with: -s
+==14866== ERROR SUMMARY: 1586 errors from 55 contexts (suppressed: 0 from 0)

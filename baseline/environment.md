@@ -25,14 +25,16 @@ This document records the frozen upstream commit and the review environment per 
 | `git` | `2.53.0` |
 | `python3` | `3.14.4` |
 | `openssl` | `3.5.5 27 Jan 2026` |
-| `clang` | not installed yet |
-| `gcc` | not installed yet |
-| `go` | not installed yet |
-| `rustc` / `cargo` | not installed yet |
-| `llvm-config` / `opt` / `llc` | not installed yet |
-| `valgrind` | not installed yet |
-| `cmake` / `ninja` / `make` | not installed yet |
-| Blood compiler / seed | not built yet |
+| `clang` | `Ubuntu clang version 21.1.8 (6ubuntu1)` |
+| `ld.lld` | `Ubuntu LLD 21.1.8 (compatible with GNU linkers)` |
+| `llvm-objdump` | `Ubuntu LLVM version 21.1.8` |
+| `gcc` | `gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0` |
+| `objdump` | `GNU objdump (GNU Binutils for Ubuntu) 2.46` |
+| `valgrind` | `valgrind-3.26.0` |
+| `go` | `go1.26.8 linux/amd64` |
+| `jq` | `jq-1.8.1` |
+| `blood` (seed) | `blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)` |
+| `docker` / `binsec` | not installed yet |
 
 *(Update this table once toolchains and the Blood compiler seed are installed in Step 0.4.)*
 

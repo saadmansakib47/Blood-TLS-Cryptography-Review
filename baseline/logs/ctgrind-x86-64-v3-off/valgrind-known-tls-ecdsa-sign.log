@@ -1,0 +1,155 @@
+==14864== Memcheck, a memory error detector
+==14864== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==14864== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==14864== Command: /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness --known-tls-ecdsa-sign
+==14864== Parent PID: 14636
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x405EBDE: tls.ec_scalar_accepted (ecdsa.blood:459)
+==14864==    by 0x405EBDE: blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:127)
+==14864==    by 0x4080154: tls.ecdsa_p256_sign (sign.blood:118)
+==14864==    by 0x4080154: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:485)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==  Uninitialised value was created by a client request
+==14864==    at 0x413D558: blood_ctgrind_poison (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==    by 0x4080117: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:484)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x405E3FE: blood$tls_tls.SignNonce.next_into$2989fd23f406574b8a6ba765b3e80489 (sign.blood:62)
+==14864==    by 0x405EE44: blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:137)
+==14864==    by 0x4080154: tls.ecdsa_p256_sign (sign.blood:118)
+==14864==    by 0x4080154: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:485)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x405E6D4: tls.ec_scalar_accepted (ecdsa.blood:459)
+==14864==    by 0x405E6D4: blood$tls_tls.ec_p256_mul_gen$749ec618606af752d16b2e0097de2ac2 (p256.blood:486)
+==14864==    by 0x405EE7C: blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:140)
+==14864==    by 0x4080154: tls.ecdsa_p256_sign (sign.blood:118)
+==14864==    by 0x4080154: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:485)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x405F010: blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:148)
+==14864==    by 0x4080154: tls.ecdsa_p256_sign (sign.blood:118)
+==14864==    by 0x4080154: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:485)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x40742F5: blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:104)
+==14864==    by 0x405F127: blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:156)
+==14864==    by 0x4080154: tls.ecdsa_p256_sign (sign.blood:118)
+==14864==    by 0x4080154: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:485)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x407436A: blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:108)
+==14864==    by 0x405F127: blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:156)
+==14864==    by 0x4080154: tls.ecdsa_p256_sign (sign.blood:118)
+==14864==    by 0x4080154: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:485)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x40742F5: blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:104)
+==14864==    by 0x405F144: blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:157)
+==14864==    by 0x4080154: tls.ecdsa_p256_sign (sign.blood:118)
+==14864==    by 0x4080154: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:485)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==  Uninitialised value was created by a client request
+==14864==    at 0x413D558: blood_ctgrind_poison (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==    by 0x4080117: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:484)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x407436A: blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:108)
+==14864==    by 0x405F144: blood$tls_tls.ecdsa_p256_sign_inner$f7e62b99ecfc24600eea73b86baa2212 (sign.blood:157)
+==14864==    by 0x4080154: tls.ecdsa_p256_sign (sign.blood:118)
+==14864==    by 0x4080154: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:485)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==  Uninitialised value was created by a client request
+==14864==    at 0x413D558: blood_ctgrind_poison (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==    by 0x4080117: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:484)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x4068590: tls.ec_scalar_accepted (ecdsa.blood:459)
+==14864==    by 0x4068590: blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:191)
+==14864==    by 0x4080456: tls.ecdsa_p384_sign (sign.blood:182)
+==14864==    by 0x4080456: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:498)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==  Uninitialised value was created by a client request
+==14864==    at 0x413D558: blood_ctgrind_poison (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==    by 0x4080419: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:497)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x40665C6: blood$tls_tls.SignNonce.next48_into$5a6eca75e435dcbf1dc23ddf58e6d213 (sign.blood:85)
+==14864==    by 0x40688FB: blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:201)
+==14864==    by 0x4080456: tls.ecdsa_p384_sign (sign.blood:182)
+==14864==    by 0x4080456: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:498)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x40666F1: tls.ec_scalar_accepted (ecdsa.blood:459)
+==14864==    by 0x40666F1: blood$tls_tls.ec_p384_mul$6ab57b77d375767783a11d8a7ad59e7e (ecdsa.blood:910)
+==14864==    by 0x40689E4: blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:205)
+==14864==    by 0x4080456: tls.ecdsa_p384_sign (sign.blood:182)
+==14864==    by 0x4080456: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:498)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x4068F51: blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:234)
+==14864==    by 0x4080456: tls.ecdsa_p384_sign (sign.blood:182)
+==14864==    by 0x4080456: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:498)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==  Uninitialised value was created by a client request
+==14864==    at 0x413D558: blood_ctgrind_poison (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==    by 0x4080419: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:497)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x40742F5: blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:104)
+==14864==    by 0x4069083: blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:242)
+==14864==    by 0x4080456: tls.ecdsa_p384_sign (sign.blood:182)
+==14864==    by 0x4080456: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:498)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x407436A: blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:108)
+==14864==    by 0x4069083: blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:242)
+==14864==    by 0x4080456: tls.ecdsa_p384_sign (sign.blood:182)
+==14864==    by 0x4080456: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:498)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x40742F5: blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:104)
+==14864==    by 0x40690A1: blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:243)
+==14864==    by 0x4080456: tls.ecdsa_p384_sign (sign.blood:182)
+==14864==    by 0x4080456: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:498)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==  Uninitialised value was created by a client request
+==14864==    at 0x413D558: blood_ctgrind_poison (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==    by 0x4080419: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:497)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== Conditional jump or move depends on uninitialised value(s)
+==14864==    at 0x407436A: blood$tls_tls.sign_der_integer$deb33ff6ffb5dd2f7f0163c3872f3195 (sign.blood:108)
+==14864==    by 0x40690A1: blood$tls_tls.ecdsa_p384_sign_inner$20711018c6cad9ab81dcc3f7b8843872 (sign.blood:243)
+==14864==    by 0x4080456: tls.ecdsa_p384_sign (sign.blood:182)
+==14864==    by 0x4080456: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:498)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==  Uninitialised value was created by a client request
+==14864==    at 0x413D558: blood_ctgrind_poison (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864==    by 0x4080419: blood$ctgrind_harness_ctgrind_harness.audit_tls_ecdsa_sign_c2c9d948daa$7d6c4fa68b5c2dd229fb680386f66cdf (tls.blood:497)
+==14864==    by 0x413D4E7: main (in /tmp/blood-ctgrind-stage-14636-0/ctgrind_harness)
+==14864== 
+==14864== 
+==14864== HEAP SUMMARY:
+==14864==     in use at exit: 0 bytes in 0 blocks
+==14864==   total heap usage: 16 allocs, 16 frees, 1,509 bytes allocated
+==14864== 
+==14864== All heap blocks were freed -- no leaks are possible
+==14864== 
+==14864== For lists of detected and suppressed errors, rerun with: -s
+==14864== ERROR SUMMARY: 16 errors from 16 contexts (suppressed: 0 from 0)

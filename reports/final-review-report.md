@@ -39,7 +39,7 @@ Reproducible scripts:
 
 | ID | Status | Severity | Summary | Upstream `HEAD` (`cc880bc9`) |
 |---|---|---|---|---|
-| **N-01** | `PLAUSIBLE` | Info / Defense-in-Depth (documented caveat) | By-value `[u8; 32]` `seed` / `blind_seed` / `k` copies across call boundaries (`handshake.blood:331,343,361`, `server.blood:126,223-226`, `io/stream.blood:70,76`, `rsa_sign.blood:1025,1039`) leave callee stack copies unwiped. Matches `std/crypto/README.md` caveat. | Still present |
+| **N-01** | `PLAUSIBLE` | Info / Defense-in-Depth (documented caveat) | By-value secret array copies across call boundaries (`[u8; 32]` `seed`/`blind_seed`/`k` in `handshake.blood:331,343,361`, `server.blood:126,223-226`, `io/stream.blood:70,76`, `rsa_sign.blood:1025,1039`, `p256.blood:483,526`, plus `[u8; 240]` `rk` in `aes_gcm.blood:1068,1310`) leave callee stack copies unwiped. Matches `std/crypto/README.md` caveat. | Still present |
 | **N-02** | `PLAUSIBLE` | Info / Defense-in-Depth | `rsa_pss_sign_message_secret` (`rsa_sign.blood:1039-1047`) reuses raw handshake `seed` for both PSS salt (`HKDF-Expand`) and CRT blinding (`HKDF-Extract`). Cryptographically separated; deriving a dedicated blinding subkey would be cleaner. | Still present |
 | **N-03** | `PLAUSIBLE` | Info / Defense-in-Depth | `srv_start_flight` (`server.blood:165-278`) uses explicit wipes rather than `defer` for `client_hs_secret`, `server_hs_secret`, `read_secret`, `write_secret`, and `sign_seed` (checked error paths do wipe). | Still present |
 
@@ -60,7 +60,7 @@ Reproducible scripts:
   - Dynamic `arm64` side-channel testing (static `udiv`/`sdiv` gate only).
   - Mutation testing of tag/signature/name checks on a throwaway copy.
   - Spectre-class speculative execution leakage and register spills below `%rsp`.
-  - Full line-by-line manual review of `mont.blood`, `p256.blood`, `ecdsa.blood`, `ed25519.blood`, `aes_gcm.blood`, `aes.blood`, `compiler/llvm/crypto/*`, `std/sys/{darwin,pal/win}/*tls_roots*.blood`, and `x509/write.blood`.
+  - Full line-by-line manual review of `ecdsa.blood`, `ed25519.blood`, `aes.blood`, `compiler/llvm/crypto/*`, `std/sys/{darwin,pal/win}/*tls_roots*.blood`, and `x509/write.blood`. (`mont.blood`, `p256.blood`, and `aes_gcm.blood` open/limit/wipe paths completed in [phase2-deep-dive-math-aead.md](phase2-deep-dive-math-aead.md).)
 
 ---
 
